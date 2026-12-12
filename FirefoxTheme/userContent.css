@@ -1,0 +1,101 @@
+
+/*************************************************************************************************************************************************************************************************************************************************************
+ 
+"userContent.css" is a custom CSS file that can be used to specify CSS style rules for Floorp's intenal site using "chrome" privileges.
+For instance, if you want to apply CSS at "about:newtab" and "about:home", you can use the following CSS rule:
+
+***********************************************************************
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") { *
+                                                                      *
+/ *Write your css* /                                                  *
+                                                                      *
+}                                                                     *
+***********************************************************************
+
+NOTE: You can use the userContent.css file without change preferences (about:config)
+
+************************************************************************************************************************************************************************************************************************************************************/
+
+@charset "UTF-8";
+/* Please write your custom CSS under this line*/
+
+/* for some reason @-moz-document doesn't work for about:pages */
+@-moz-document url-prefix("about:newtab"), url-prefix("about:home") { 
+
+    * {
+        --container-xl: 90%;
+        --container-5xl: 68em;
+        --spacing: 0.4em;
+    }
+    
+    .backdrop-blur-sm {
+        background: none !important;
+        backdrop-filter: none !important;
+        width: 100%;
+        
+        * {
+            column-gap: 0 !important;
+        }
+    }
+    
+    button[aria-label="Settings"] {
+        display: none;
+    }
+    
+    a.group, a.group:hover {
+        --tw-backdrop-blur: blur(var(--blur-sm));
+        backdrop-filter: blur(12px) !important;
+        background: #2225 !important;
+        margin: 0.2em !important;
+        padding: 1.3em 0.5em !important;
+        width: 7.5em !important;
+        
+        * {
+            text-shadow: none !important;
+            font-size: 13px !important;
+            font-weight: 500 !important;
+            white-space: nowrap;
+        }
+    }
+    
+    div[class*="group-hover"] {
+        scale: 1 1 !important;
+    }
+    
+    a.group:hover {
+        background: #5555 !important;
+    }
+    
+    .group {
+        .relative {
+            --spacing: 0.5em !important;
+            div[class*="rounded"] {
+                width: 100% !important;
+                height: 100% !important;
+            }
+        }
+    }
+    
+    .group:has(.absolute) {
+        .absolute {
+            display: none;
+        }
+        .text-center {
+            padding-left: 1.5em !important;
+            fill: currentColor !important;
+            -moz-context-properties: fill;
+            background-size: 13px;
+            background-repeat: no-repeat;
+            background-image: url('chrome://browser/skin/pin-12.svg');
+        }
+    }
+    
+    a.group img {
+        width: 100% !important;
+        height: 100% !important;
+    }
+    .backdrop-blur-sm button {
+        display: none !important;
+    }
+}
+

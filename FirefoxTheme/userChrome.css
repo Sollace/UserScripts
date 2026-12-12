@@ -1,0 +1,229 @@
+
+/*************************************************************************************************************************************************************************************************************************************************************
+
+"userChrome.css" is a custom CSS file that can be used to specify CSS style rules for Floorp's interface (NOT internal site) using "chrome" privileges.
+For instance, if you want to hide the tab bar, you can use the following CSS rule:
+
+**************************************
+#TabsToolbar {                       *
+    display: none !important;        *
+}                                    *
+**************************************
+
+NOTE: You can use the userChrome.css file without change preferences (about:config)
+
+Quote: https://userChrome.org | https://github.com/topics/userchrome
+
+************************************************************************************************************************************************************************************************************************************************************/
+
+@charset "UTF-8";
+@-moz-document url(chrome://browser/content/browser.xhtml) {
+    /* DARK THEME LESS DARK START */
+    * {
+        --toolbar-bgcolor: #3f3e48 !important;
+        --toolbar-field-background-color: #29282d !important;
+        --grey-90: #222 !important;
+        --tabpanel-background-color: #2b2a33 !important;
+    }
+    /* DARK THEME LESS DARK END */
+    
+    /* Remove stupid gap after pinned tabs */
+    #pinned-tabs-container[orient="horizontal"] {
+      margin-inline-end: 0px !important;
+    }
+
+    /* BRING BACK ACCENT COLOR START */
+    :root:not(:-moz-window-inactive) #TabsToolbar,
+    :root:not(:-moz-window-inactive) #toolbar-menubar {
+        transition: background-color 0.2s ease;
+    }
+
+    :root:not(:-moz-window-inactive) #navigator-toolbox {
+        --lwt-accent-color: #c239b3 !important;
+    }
+
+    :root:not(:-moz-window-inactive) #TabsToolbar,
+    :root:not(:-moz-window-inactive) #toolbar-menubar {
+        color: -moz-accent-color-foreground !important;
+    }
+    #TabsToolbar {
+        background: var(--lwt-accent-color) !important;
+    }
+    /* BRING BACK ACCENT COLOR END */
+
+    /* REMOVE CONTEXT MENU NAV BUTTONS START */
+    #context-back image,
+    #context-forward image,
+    #context-reload image,
+    #context-stop image,
+    #context-bookmarkpage image,
+    #context-navigation,
+    #context-sep-navigation {
+        display:none !important;
+    }
+    /* REMOVE CONTEXT MENU NAV BUTTONS END */
+    
+    /* Change all tabs button icon back to a dropdown arrow */
+    #alltabs-button {
+        list-style-image: url("chrome://global/skin/icons/arrow-down.svg") !important;
+    }
+    
+    /* REMOVE Plasma share option */
+    #plasma-browser-integration_kde_org-menuitem-_purpose_share {
+        display: none;
+    }
+    /* Restore gap between tab buttons and window manager buttons */
+    #floorp-tabbar-window-manage-container {
+        margin-left: 2em;
+    }
+    
+    /* REMOVE FLOOP QR CODE (and other annoyances) START */
+    .urlbar-addon-page-action, #QRCodeGeneratePageAction {
+        display: none !important;
+    }
+    /* REMOVE FLOOP QR CODE END */
+    
+    /* Remove the search mode switcher */
+    .searchmode-switcher {
+        pointer-events: none;
+        visibility: hidden;
+        width: 2em !important;
+        ::before {
+            display: inline-block;
+            content: '';
+            visibility: visible;
+            width: 1em;
+            height: 1em;
+            fill: currentColor;
+            -moz-context-properties: fill;
+            background-image: url('chrome://global/skin/icons/search-glass.svg');
+            background-repeat: no-repeat;
+            background-position: center;
+        }
+    }
+
+    /* More accurate tab close buttons */
+    .tab-close-button.close-icon {
+        padding: 3px !important;
+        content-padding-end: 13px;
+        width: 19px !important;
+        height: 19px !important;
+        margin-inline-end: 1.5px !important;
+    }
+    #tabs-newtab-button image {
+        /* Fix new tab button appearing unusually large */
+        padding: 5px !important; /*make icon smaller*/
+        margin: 3px; /*add spacing around the outside of the icon*/
+        margin-top: 5px; /*moved down to vertically center the button*/
+        border-radius: 4px !important; /*add border radius to be consistent with other UI elements*/
+        width: calc(2 * var(--toolbarbutton-inner-padding) + 10px) !important; /*10 changed from 16*/
+        height: calc(2 * var(--toolbarbutton-inner-padding) + 10px) !important; /*10 changed from 16*/
+    }
+    @supports not -moz-bool-pref("userChrome.tabbar.multi_row") {
+        :root:not([uidensity="compact"]) #TabsToolbar:not([multibar]) #tabbrowser-arrowscrollbox {
+            height: var(--tab-min-height) !important;
+        }
+    }
+    
+    /* More accurate menu item padding*/
+    :root:not([uidensity="touch"]) #BMB_bookmarksPopup .subviewbutton,
+    :root:not([uidensity="touch"]) #PlacesToolbar menupopup[placespopup] .bookmark-item,
+    :root:not([uidensity="touch"]) #PlacesToolbar menupopup[placespopup] .openintabs-menuitem,
+    :root:not([uidensity="touch"]) popupset toolbarbutton,
+    :root:not([uidensity="touch"]) panelmultiview toolbarbutton {
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        border-radius: 0 !important;
+    }
+    toolbarbutton {
+        /* Reduce padding inside toolbar buttons so it's not so cramped against the top/bottom of the toolbar */
+        --toolbarbutton-inner-padding: 7px;
+        /** Remove ugly colour from zoom controls **/
+        --button-bgcolor: transparent;
+        
+        --toolbarbutton-border-radius: 5px !important;
+    }
+    .urlbar {
+        --urlbar-join-background-overlap: 0px !important;
+        --urlbar-border-radius: 5px !important;
+        --urlbar-background-border-radius: var(--urlbar-border-radius) !important;
+        --toolbar-field-border-color-focus: #aaf3 !important;
+        
+        height: 28px !important;
+    }
+    .urlbarView {
+        margin-top: -3px;
+    }
+
+    tabs {
+        /** Fix weird extra space below the tabs **/
+        --tabstrip-min-height: 0 !important;
+        --tab-min-height: 34px !important;
+        --floorp-tab-min-height: var(--tab-min-height) !important;
+        --tab-margin-block: 0 !important;
+        
+        tab {
+            height: var(--tab-min-height) !important;
+        }
+    }
+    hbox.toolbar-items {
+        height: 33px;
+    }
+    #nav-bar {
+        height: 34px;
+    }
+
+    #appMenu-header-description[value*="@"] {
+        font-size: 0;
+    }
+    toolbarbutton[label*="@"] vbox::before {
+        content: 'Manage Account';
+    }
+
+    .urlbar-input-container > [role="button"]:not(:hover),
+    .urlbar-input-container > * > [role="button"]:not(:hover),
+    #urlbar-searchmode-switcher:not(:hover) {
+        background: none !important;
+    }
+    
+    /* Remove border radius around buttons inside the address bar */
+    .urlbar-input-container > [role="button"],
+    .urlbar-input-container > * > [role="button"] {
+        transition: none !important;
+    }
+
+    /* Fix tooltips */
+    tooltip {
+        padding: 0.25em !important;
+        border: solid 1px #fff8 !important;
+    }
+
+    /* Force context menus to dark mode */
+    menupopup{
+        color-scheme: dark !important;
+    }
+
+    /* Remove "Send to device" context menu option */
+    #context-sendpagetodevice, #context-sep-sendpagetodevice {
+        display: none !important;
+    }
+    
+    /* Restore tab line width to what they should be */
+    @media -moz-pref("userChrome.tab.photon_like_contextline") {
+        .tab-context-line {
+            height: 3px !important;
+        }
+    }
+    
+    @media -moz-pref("userChrome.tab.static_separator") {
+        #pinned-tabs-container:has(tab) ~ arrowscrollbox {
+             tab:first-child {
+                .tab-stack::before {
+                    display: none !important;
+                }
+            }
+        }
+    }
+}
