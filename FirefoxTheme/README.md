@@ -41,6 +41,11 @@ Additionally the following values are recommended for the about:config page to f
 - apz.allow_double_tap_zooming = false
 - browser.zoom.full = false
 - extensions.pictureinpicture.enable_picture_in_picture_overrides = true
+- browser.tabs.groups.alternateMenu = false
+- browser.tabs.groups.enabled = false
+- browser.tabs.groups.smart.enabled = false
+- browser.tabs.groups.smart.userEnabled = false
+- browser.tabs.groups.smart.searchTopicEnabled = false
 
 # Customizing
 
