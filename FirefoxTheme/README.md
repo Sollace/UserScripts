@@ -46,6 +46,7 @@ Additionally the following values are recommended for the about:config page to f
 - browser.tabs.groups.smart.enabled = false
 - browser.tabs.groups.smart.userEnabled = false
 - browser.tabs.groups.smart.searchTopicEnabled = false
+- userContent.newTab.hidden_logo = true
 
 # Customizing
 

@@ -217,6 +217,7 @@ Quote: https://userChrome.org | https://github.com/topics/userchrome
         }
     }
     
+    /* Remove colorful context menu entries */
     @media -moz-pref("userChrome.tab.static_separator") {
         #pinned-tabs-container:has(tab) ~ arrowscrollbox {
              tab:first-child {
@@ -224,6 +225,13 @@ Quote: https://userChrome.org | https://github.com/topics/userchrome
                     display: none !important;
                 }
             }
+        }
+    }
+
+    /* Remove colorful context menu entries */
+    menu, menuitem {
+        &:where([_moz-menuactive]:not([disabled])) {
+            background-color: #fff3 !important;
         }
     }
 }

@@ -26,6 +26,12 @@ NOTE: You can use the userContent.css file without change preferences (about:con
         --container-xl: 90%;
         --container-5xl: 68em;
         --spacing: 0.4em;
+        --newtab-search-background-color: black;
+        color-scheme: dark;
+    }
+    
+    :root, html, body, html:not(.darkWallpaper) #root {
+        background-color: var(--newtab-search-background-color);
     }
     
     .backdrop-blur-sm {
@@ -97,5 +103,29 @@ NOTE: You can use the userContent.css file without change preferences (about:con
     .backdrop-blur-sm button {
         display: none !important;
     }
+    
+    /*Regular firefox page*/
+    panel-list {
+        color-scheme: dark !important;
+    }
+    
+    .personalizeButtonWrapper {
+        display: none !important;
+    }
+    
+    .top-site-outer {
+        backdrop-filter: blur(12px) !important;
+        margin: 0.2em !important;
+        background: #2225 !important;
+        overflow: clip;
+        
+        --card-border: none;
+        --border-radius-large: 0.6em;
+        
+        &:hover {
+            background: #5555 !important;
+        }
+    }
+    
 }
 
